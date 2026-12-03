@@ -1,6 +1,27 @@
 package io.github.pastdaking.rmblr.data
 
 /**
+ * The Gemini live conversation model, named in one place.
+ *
+ * This is the model on the other side of a live socket: speech in, speech out. It is not
+ * the transcriber ([TranscriptionEngine.GEMINI_TRANSCRIBE_LIVE] answers in text and is the
+ * default); it is the one that talks back, which is why every dictation on it pays for a
+ * spoken reply nobody hears. Swapping it for a newer live model is a single edit here, and
+ * the transcription id is deliberately not part of that edit.
+ *
+ * [PREVIOUS] is the id older versions stored. [TranscriptionEngine]'s rename map carries it
+ * forward so a stored choice keeps landing on the live engine instead of resetting to the
+ * default.
+ */
+object GeminiLiveModel {
+    /** What every live session asks for today: Gemini 4 Live. */
+    const val CURRENT = "gemini-4-live"
+
+    /** What older versions of this app saved for [TranscriptionEngine.GEMINI_LIVE]. */
+    const val PREVIOUS = "gemini-3.1-flash-live-preview"
+}
+
+/**
  * What actually turns your voice into words, and what each one costs you.
  *
  * There is no single best answer here, which is why this is a choice rather than a
@@ -15,9 +36,10 @@ package io.github.pastdaking.rmblr.data
  *  - [GEMINI_LITE] is the one to pick when you want a tone. It is genuinely good at
  *    plain transcription for a fraction of the price of the bigger models, but it only
  *    starts once you stop talking.
- *  - [GEMINI_LIVE] is the previous streaming model, kept so nobody's choice disappears
+ *  - [GEMINI_LIVE] is the live conversation model, kept so nobody's choice disappears
  *    under them. It is speech-to-speech: it generates a spoken answer for every
- *    dictation that is thrown away unheard and billed anyway.
+ *    dictation that is thrown away unheard and billed anyway. Its id lives in
+ *    [GeminiLiveModel] so a newer live model is one edit, nowhere near the transcribe id.
  *  - [GROQ], [MISTRAL_VOXTRAL] and [OPENROUTER_STT] are here because people asked for
  *    them on the launch thread — the last of those pointing out, fairly, that Mistral
  *    and OpenRouter had been wired up for translation while dictation was still
@@ -51,9 +73,9 @@ enum class TranscriptionEngine(
         streams = false
     ),
     GEMINI_LIVE(
-        id = "gemini-3.1-flash-live-preview",
-        label = "Gemini Live — older fast mode",
-        blurb = "The previous streaming model. It still works, but it generates a spoken reply that is thrown away and billed, so Transcribe Live replaces it.",
+        id = GeminiLiveModel.CURRENT,
+        label = "Gemini Live — speech to speech",
+        blurb = "The live conversation model (Gemini 4 Live). It talks back: every dictation gets a spoken reply that is thrown away and billed anyway, so Transcribe Live stays the default.",
         supportsTone = true,
         streams = true
     ),
@@ -155,7 +177,7 @@ enum class TranscriptionEngine(
         private val RENAMED = mapOf(
             "gemini-3.1-flash-lite" to GEMINI_LITE,
             "gemini-3.5-flash" to GEMINI_LITE,
-            "gemini-3.1-flash-live-preview" to GEMINI_LIVE
+            GeminiLiveModel.PREVIOUS to GEMINI_LIVE
         )
 
         fun from(name: String?): TranscriptionEngine =
