@@ -119,7 +119,7 @@ Transcription is a choice between three engines, in Settings.
 |---|---|---|
 | **Gemini Transcribe Live** (default) | Built for this one job. Words appear while you speak, and it answers in text rather than speech — so no spoken reply is generated, waited for, or billed. | No |
 | **Gemini Flash Lite** | Cheap and accurate, handles switching languages mid-sentence, and the one to pick when you want a tone. | Yes |
-| **Gemini Live** | The previous streaming model, kept so nobody's choice vanishes. It generates a spoken answer that is thrown away unheard and billed anyway. | No |
+| **Gemini Live** (Gemini 4 Live) | The live conversation model, kept so nobody's choice vanishes. Speech to speech: it generates a spoken answer that is thrown away unheard and billed anyway. | No |
 | **Groq** | Whisper Large v3 Turbo, Whisper Large v3, or Distil-Whisper. Fast and free to start, but Whisper is weaker across two languages in one sentence. | Yes |
 | **Mistral** | Voxtral, Mistral's own transcriber, strong across European languages. | Yes |
 | **OpenAI** | GPT-4o Transcribe, GPT-4o Mini Transcribe, or Whisper. | Yes |
